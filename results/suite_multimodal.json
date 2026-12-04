@@ -1,0 +1,335 @@
+{
+  "timestamp_utc": "2026-12-04T07:45:40.188338+00:00",
+  "model": "qwen4-35b-a3b",
+  "region": "ap-southeast-1",
+  "tests": [
+    {
+      "name": "M1_base64_chart_json",
+      "effort": "low",
+      "response_format": "json_object",
+      "total_time_s": 3.938,
+      "ttft_any_ms": 3443.5,
+      "ttft_answer_ms": 3722.8,
+      "decode_tps": 501.08,
+      "prompt_tokens": 3043,
+      "image_tokens": 2882,
+      "video_tokens": 0,
+      "text_tokens": 161,
+      "reasoning_tokens": 121,
+      "answer_tokens": 127,
+      "cost_usd": 0.00027186,
+      "raw_usage": {
+        "prompt_tokens": 3043,
+        "total_tokens": 3291,
+        "completion_tokens": 248,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 2882,
+          "text_tokens": 161
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 121
+        }
+      },
+      "answer_text": "{\"pass_rate_pct\": {\"off\": 50.0, \"low\": 100.0, \"high\": 87.5, \"xhigh\": 87.5}, \"total_latency_s\": {\"off\": 6.3, \"low\": 12.5, \"high\": 8.4, \"xhigh\": 12.5}, \"avg_total_tokens\": {\"off\": 1099, \"low\": 2138, \"high\": 1473, \"xhigh\": 2102}}",
+      "reasoning_preview": "- pass_rate_pct: exact pass rate from panel 1 — off 50.0, low 100.0, high 87.5, xhigh 87.5.\n- total_latency_s: from panel 2 — off 6.3, low 12.5, high 8.4, xhigh 12.5.\n- avg_total_tokens: from panel 3 — off 1099, low 2138, high 1473, xhigh 2102.",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "detail": "12/12 chart values exact",
+        "parsed": {
+          "pass_rate_pct": {
+            "off": 50.0,
+            "low": 100.0,
+            "high": 87.5,
+            "xhigh": 87.5
+          },
+          "total_latency_s": {
+            "off": 6.3,
+            "low": 12.5,
+            "high": 8.4,
+            "xhigh": 12.5
+          },
+          "avg_total_tokens": {
+            "off": 1099,
+            "low": 2138,
+            "high": 1473,
+            "xhigh": 2102
+          }
+        }
+      }
+    },
+    {
+      "name": "M2_url_qwen4_score_chart",
+      "effort": "high",
+      "response_format": "json_object",
+      "total_time_s": 12.218,
+      "ttft_any_ms": 7415.4,
+      "ttft_answer_ms": 11325.9,
+      "decode_tps": 181.58,
+      "prompt_tokens": 16447,
+      "image_tokens": 16226,
+      "video_tokens": 0,
+      "text_tokens": 221,
+      "reasoning_tokens": 686,
+      "answer_tokens": 186,
+      "cost_usd": 0.00130074,
+      "raw_usage": {
+        "prompt_tokens": 16447,
+        "total_tokens": 17319,
+        "completion_tokens": 872,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 16226,
+          "text_tokens": 221
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 686
+        }
+      },
+      "answer_text": "{\n  \"DeepSWE_v1.1\": 61.8,\n  \"Terminal_Bench_4.1\": 21.2,\n  \"FrontierCode_AA_2.0\": 16.1,\n  \"NL2Repo\": 51.7,\n  \"Work360\": 42.9,\n  \"APEX_Agents_v1.1\": 59.0,\n  \"AA_Briefcase_v1.1\": 1486,\n  \"AutomationBench_AA\": 57.9,\n  \"HealthBench_Professional\": 47.4,\n  \"GPQA\": 86.9,\n  \"Chartography\": 27.8,\n  \"VideoIndex\": 52.9\n}",
+      "reasoning_preview": "The user wants me to extract the benchmark scores for Qwen4-35B-A3B (the darkest blue bar, the leftmost one) from the image. Let me carefully check each panel.\n\nPanel 1: DeepSWE v1.1 - values: 61.8 (dark blue), 58.7, 42.2, 48.2. Qwen4-35B-A3B = 61.8.\n\nPanel 2: Terminal Bench 4.1 - values: 21.2 (dark blue), 24.2, 5.6, 5.6. Qwen4 = 21.2.\n\nPanel 3: FrontierCode-AA 2.0 - values: 16.1 (dark blue), 27.1",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "detail": "12/12 official benchmark bars exact",
+        "parsed": {
+          "DeepSWE_v1.1": 61.8,
+          "Terminal_Bench_4.1": 21.2,
+          "FrontierCode_AA_2.0": 16.1,
+          "NL2Repo": 51.7,
+          "Work360": 42.9,
+          "APEX_Agents_v1.1": 59.0,
+          "AA_Briefcase_v1.1": 1486,
+          "AutomationBench_AA": 57.9,
+          "HealthBench_Professional": 47.4,
+          "GPQA": 86.9,
+          "Chartography": 27.8,
+          "VideoIndex": 52.9
+        }
+      }
+    },
+    {
+      "name": "M3_visual_math_off",
+      "effort": "off",
+      "response_format": "json_object",
+      "total_time_s": 8.524,
+      "ttft_any_ms": 1079.0,
+      "ttft_answer_ms": 1079.0,
+      "decode_tps": 125.31,
+      "prompt_tokens": 310,
+      "image_tokens": 158,
+      "video_tokens": 0,
+      "text_tokens": 152,
+      "reasoning_tokens": 0,
+      "answer_tokens": 933,
+      "cost_usd": 0.00035448,
+      "raw_usage": {
+        "prompt_tokens": 310,
+        "total_tokens": 1243,
+        "completion_tokens": 933,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 158,
+          "text_tokens": 152
+        },
+        "completion_tokens_details": {}
+      },
+      "answer_text": "{\"choice\": \"B\", \"explanation_ko\": \"정사각형의 한 꼭짓점을 원점 (0,0)으로 하고 변의 길이를 s라고 하겠습니다. 작은 원들의 반지름을 r, 큰 원들의 반지름을 R이라고 하면, 중심들은 (0,0), (s,0), (0,s), (s,s)에 위치합니다.\\n\\n그림에 의해:\\n1. 두 큰 원은 서로 접하므로, 중심 거리 = 2R.\\n   - 대각선 꼭짓점 사이의 거리는 √((s-0)² + (s-0)²) = s√2.\\n   - 따라서, s√2 = 2R => R = s√2 / 2.\\n\\n2. 각 큰 원은 인접한 두 작은 원과 접합니다 (예: (s,s)에 있는 큰 원은 (0,s)와 (s,0)에 있는 작은 원들과 접함).\\n   - 중심 거리는 s√2이며, 이 거리는 두 반지름의 합과 같습니다.\\n   - 따라서, s√2 = R + r.\\n\\n이제 두 번째 식에 첫 번째 식에서 구한 R을 대입합니다:\\ns√2 = (s√2 / 2) + r\\nr = s√2 - s√2 / 2 = s√2 / 2.\\n\\n여기서 오답이 발생하는 대신, 문제의 조건 '두 큰 원이 서로 접한다'는 것은 정사각형의 대각선 뒤편 꼭짓점들이 아닌 **인접한** 꼭짓점(변의 양 끝)에 있다고 해석해야 합니다. 하지만 그림상 대각선에 있습니다. 다른 해석: 큰 원의 중심이 (0,s)와 (s,0)에 있고, 작은 원이 (0,0)과 (s,s)에 있는 경우?\\n\\n가장 타당한 기하학적 모델은:\\n- 작은 원의 반지름 r.\\n- 큰 원의 반지름 R.\\n- 두 큰 원이 접함: 중심 거리 s√2 = 2R.\\n- 큰 원이 작은 원과 접함: 중심 거리 s = R + r.\\n\\n이 두 조건이 모순됩니다. 대신, 큰 원의 중심이 **(0,s)**와 **(s,0)**에 있다고 가정하고, 이들이 서로 접한다고 하면 s√2 = 2R. 그리고它们在 (0,0)과 (s,s)의 작은 원과 접한다고 하면 s = R+r. 이 경우 R = s/√2, r = s - s/√2 = s(1 - 1/√2). 비율 R/r = (1/√2) / (1 - 1/√2) = 1/(√2 - 1) = √2 + 1 ≈ 2.414. 이는 선택지에 없습니다.\\n\\n문제의 의도는 다음과 같이 풀 수 있습니다:\\n- 큰 원의 반지름 R, 작은 원의 반지름 r.\\n- 두 큰 원의 중심 거리 = 2R. 피타고라스 정리에 의해 (2R)² = s² + s² = 2s² => 2R² = s² => s = R√2.\\n- 큰 원과 작은 원의 중심 거리 = R + r. 이 거리는 정사각형의 한 변 s입니다.\\n- 따라서, s = R + r.\\n- s = R√2를 대입하면, R√2 = R + r => r = R(√2 - 1).\\n- 구하는 비율은 R/r입니다.\\n- R/r = R / [R(√2 - 1)] = 1 / (√2 - 1) = √2 + 1.\\n\\n주어진 선택지에 √2 + 1이 없으므로, 문제나 선택지에 오타가 있을 가능성이 높으나, 주어진 중에서도 가장 가까운 형태는 sqrt(5)이지만 정확하지 않습니다. 그러나 표준적인 이 퍼즐의 답은 √2 + 1입니다. 만약 선택지가 E가 아니라면 문제가 잘못되었습니다.만약 E가 1+sqrt(2)가 아니라면, B(sqrt(5))는 다른 설정에서 나올 수 있습니다.\"}",
+      "reasoning_preview": "",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "detail": "choice=B (expected E: 1+sqrt(2))",
+        "parsed": {
+          "choice": "B",
+          "explanation_ko": "정사각형의 한 꼭짓점을 원점 (0,0)으로 하고 변의 길이를 s라고 하겠습니다. 작은 원들의 반지름을 r, 큰 원들의 반지름을 R이라고 하면, 중심들은 (0,0), (s,0), (0,s), (s,s)에 위치합니다.\n\n그림에 의해:\n1. 두 큰 원은 서로 접하므로, 중심 거리 = 2R.\n   - 대각선 꼭짓점 사이의 거리는 √((s-0)² + (s-0)²) = s√2.\n   - 따라서, s√2 = 2R => R = s√2 / 2.\n\n2. 각 큰 원은 인접한 두 작은 원과 접합니다 (예: (s,s)에 있는 큰 원은 (0,s)와 (s,0)에 있는 작은 원들과 접함).\n   - 중심 거리는 s√2이며, 이 거리는 두 반지름의 합과 같습니다.\n   - 따라서, s√2 = R + r.\n\n이제 두 번째 식에 첫 번째 식에서 구한 R을 대입합니다:\ns√2 = (s√2 / 2) + r\nr = s√2 - s√2 / 2 = s√2 / 2.\n\n여기서 오답이 발생하는 대신, 문제의 조건 '두 큰 원이 서로 접한다'는 것은 정사각형의 대각선 뒤편 꼭짓점들이 아닌 **인접한** 꼭짓점(변의 양 끝)에 있다고 해석해야 합니다. 하지만 그림상 대각선에 있습니다. 다른 해석: 큰 원의 중심이 (0,s)와 (s,0)에 있고, 작은 원이 (0,0)과 (s,s)에 있는 경우?\n\n가장 타당한 기하학적 모델은:\n- 작은 원의 반지름 r.\n- 큰 원의 반지름 R.\n- 두 큰 원이 접함: 중심 거리 s√2 = 2R.\n- 큰 원이 작은 원과 접함: 중심 거리 s = R + r.\n\n이 두 조건이 모순됩니다. 대신, 큰 원의 중심이 **(0,s)**와 **(s,0)**에 있다고 가정하고, 이들이 서로 접한다고 하면 s√2 = 2R. 그리고它们在 (0,0)과 (s,s)의 작은 원과 접한다고 하면 s = R+r. 이 경우 R = s/√2, r = s - s/√2 = s(1 - 1/√2). 비율 R/r = (1/√2) / (1 - 1/√2) = 1/(√2 - 1) = √2 + 1 ≈ 2.414. 이는 선택지에 없습니다.\n\n문제의 의도는 다음과 같이 풀 수 있습니다:\n- 큰 원의 반지름 R, 작은 원의 반지름 r.\n- 두 큰 원의 중심 거리 = 2R. 피타고라스 정리에 의해 (2R)² = s² + s² = 2s² => 2R² = s² => s = R√2.\n- 큰 원과 작은 원의 중심 거리 = R + r. 이 거리는 정사각형의 한 변 s입니다.\n- 따라서, s = R + r.\n- s = R√2를 대입하면, R√2 = R + r => r = R(√2 - 1).\n- 구하는 비율은 R/r입니다.\n- R/r = R / [R(√2 - 1)] = 1 / (√2 - 1) = √2 + 1.\n\n주어진 선택지에 √2 + 1이 없으므로, 문제나 선택지에 오타가 있을 가능성이 높으나, 주어진 중에서도 가장 가까운 형태는 sqrt(5)이지만 정확하지 않습니다. 그러나 표준적인 이 퍼즐의 답은 √2 + 1입니다. 만약 선택지가 E가 아니라면 문제가 잘못되었습니다.만약 E가 1+sqrt(2)가 아니라면, B(sqrt(5))는 다른 설정에서 나올 수 있습니다."
+        }
+      }
+    },
+    {
+      "name": "M3_visual_math_high",
+      "effort": "high",
+      "response_format": "json_object",
+      "total_time_s": 6.553,
+      "ttft_any_ms": 1198.1,
+      "ttft_answer_ms": 5417.8,
+      "decode_tps": 151.26,
+      "prompt_tokens": 307,
+      "image_tokens": 158,
+      "video_tokens": 0,
+      "text_tokens": 149,
+      "reasoning_tokens": 636,
+      "answer_tokens": 174,
+      "cost_usd": 0.00031002,
+      "raw_usage": {
+        "prompt_tokens": 307,
+        "total_tokens": 1117,
+        "completion_tokens": 810,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 158,
+          "text_tokens": 149
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 636
+        }
+      },
+      "answer_text": "{\"choice\": \"E\", \"explanation_ko\": \"정사각형의 한 변의 길이를 s, 큰 원의 반지름을 R, 작은 원의 반지름을 r이라 하자. 중심은 네 모서리에 있으므로 큰 원 둘의 중심 거리는 대각선 s√2이고, 서로 접하므로 s√2 = 2R, 즉 s = R√2. 큰 원과 작은 원의 중심 거리는 한 변 s이고 서로 접하므로 s = R + r. 따라서 R√2 = R + r 이므로 r = R(√2 - 1), 즉 R/r = 1/(√2 - 1) = 1 + √2. 따라서 작은 원의 반지름에 곱해야 할 인자는 1 + √2 이다.\"}",
+      "reasoning_preview": "The user wants me to solve a geometry problem involving four circles centered at the corners of a square. Let me set up coordinates.\n\nLet the square have side length $s$. Place corners at:\n- Bottom-left (BL) = (0,0)\n- Bottom-right (BR) = (s,0)\n- Top-right (TR) = (s,s)\n- Top-left (TL) = (0,s)\n\nFrom the image, there are two big circles and two little circles. Looking at the image: big circle at top-",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "detail": "choice=E (expected E: 1+sqrt(2))",
+        "parsed": {
+          "choice": "E",
+          "explanation_ko": "정사각형의 한 변의 길이를 s, 큰 원의 반지름을 R, 작은 원의 반지름을 r이라 하자. 중심은 네 모서리에 있으므로 큰 원 둘의 중심 거리는 대각선 s√2이고, 서로 접하므로 s√2 = 2R, 즉 s = R√2. 큰 원과 작은 원의 중심 거리는 한 변 s이고 서로 접하므로 s = R + r. 따라서 R√2 = R + r 이므로 r = R(√2 - 1), 즉 R/r = 1/(√2 - 1) = 1 + √2. 따라서 작은 원의 반지름에 곱해야 할 인자는 1 + √2 이다."
+        }
+      }
+    },
+    {
+      "name": "M4a_video_qwencloud_demo",
+      "effort": "low",
+      "response_format": "json_object",
+      "total_time_s": 5.915,
+      "ttft_any_ms": 2062.7,
+      "ttft_answer_ms": 3462.8,
+      "decode_tps": 123.82,
+      "prompt_tokens": 3655,
+      "image_tokens": 0,
+      "video_tokens": 3586,
+      "text_tokens": 69,
+      "reasoning_tokens": 168,
+      "answer_tokens": 309,
+      "cost_usd": 0.00039102,
+      "raw_usage": {
+        "prompt_tokens": 3655,
+        "total_tokens": 4132,
+        "completion_tokens": 477,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "video_tokens": 3586,
+          "text_tokens": 69
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 168
+        }
+      },
+      "answer_text": "{\n  \"summary_ko\": \"AI合成的短视频展示一位留着棕色齐刘海短发的年轻女性站在虚化的户外建筑前，身穿粉色针织开衫和白色内搭，佩戴细项链。她在镜头前持续面对观众微笑并说话，嘴部动作和笑容幅度随时间变化，整体氛围亲切自然。\",\n  \"key_objects\": [\n    \"年轻女性\",\n    \"棕色齐刘海短发\",\n    \"粉色针织开衫\",\n    \"白色内搭T恤\",\n    \"细项链\",\n    \"虚化的建筑背景\"\n  ],\n  \"timeline\": [\n    {\n      \"phase\": \"0-3秒\",\n      \"event\": \"女性面对镜头露出微笑，嘴部微张像在轻声说话，神情温和。\"\n    },\n    {\n      \"phase\": \"4-7秒\",\n      \"event\": \"笑容扩大，露出牙齿，呈现较明显的开口笑或说话状态，头部略有摆动。\"\n    },\n    {\n      \"phase\": \"8-10秒\",\n      \"event\": \"嘴巴张开幅度增大，似在大笑或愉快交谈，脸颊因笑容上扬。\"\n    },\n    {\n      \"phase\": \"11-13秒\",\n      \"event\": \"笑容回收为含蓄的微笑，嘴部动作减小，恢复平稳自然的面对镜头姿态。\"\n    }\n  ]\n}",
+      "reasoning_preview": "The user wants a temporal analysis of the video frames, returned as Korean JSON with three fields: summary_ko, key_objects, timeline. The video shows an AI-generated (watermark \"通义·AI合成\") young woman with a bob haircut and bangs, wearing a pink knit cardigan over a white shirt, with a necklace, smiling and talking/mouth movements across frames against a blurred outdoor building background. I need ",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "detail": "valid_json=True | summary=AI合成的短视频展示一位留着棕色齐刘海短发的年轻女性站在虚化的户外建筑前，身穿粉色针织开衫和白色内搭，佩戴细项链。她在镜头前持续面对观众微笑并说话，嘴部动作和笑容幅度随时间变化，整",
+        "parsed": {
+          "summary_ko": "AI合成的短视频展示一位留着棕色齐刘海短发的年轻女性站在虚化的户外建筑前，身穿粉色针织开衫和白色内搭，佩戴细项链。她在镜头前持续面对观众微笑并说话，嘴部动作和笑容幅度随时间变化，整体氛围亲切自然。",
+          "key_objects": [
+            "年轻女性",
+            "棕色齐刘海短发",
+            "粉色针织开衫",
+            "白色内搭T恤",
+            "细项链",
+            "虚化的建筑背景"
+          ],
+          "timeline": [
+            {
+              "phase": "0-3秒",
+              "event": "女性面对镜头露出微笑，嘴部微张像在轻声说话，神情温和。"
+            },
+            {
+              "phase": "4-7秒",
+              "event": "笑容扩大，露出牙齿，呈现较明显的开口笑或说话状态，头部略有摆动。"
+            },
+            {
+              "phase": "8-10秒",
+              "event": "嘴巴张开幅度增大，似在大笑或愉快交谈，脸颊因笑容上扬。"
+            },
+            {
+              "phase": "11-13秒",
+              "event": "笑容回收为含蓄的微笑，嘴部动作减小，恢复平稳自然的面对镜头姿态。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "M4b_video_readme_tomb",
+      "effort": "high",
+      "response_format": "json_object",
+      "total_time_s": 19.439,
+      "ttft_any_ms": 5648.7,
+      "ttft_answer_ms": 19117.4,
+      "decode_tps": 125.89,
+      "prompt_tokens": 25607,
+      "image_tokens": 0,
+      "video_tokens": 25544,
+      "text_tokens": 63,
+      "reasoning_tokens": 1673,
+      "answer_tokens": 63,
+      "cost_usd": 0.00216138,
+      "raw_usage": {
+        "prompt_tokens": 25607,
+        "total_tokens": 27343,
+        "completion_tokens": 1736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "video_tokens": 25544,
+          "text_tokens": 63
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1673
+        }
+      },
+      "answer_text": "{\"porcelain_jars_count\": 5, \"evidence_ko\": \"주실의 벽에 있는 감실 중 오른쪽 감실 안의 작은 받침대 위에 검은 빛을 도는 도자기 항아리 5개가 일렬로 놓여 있는 것이 사진에서 확인된다.\"}",
+      "reasoning_preview": "The user wants a count of porcelain jars found in the niches of the primary chamber. Let me look carefully at the images.\n\nThe relevant image is the one showing the interior with gray brick walls and arched niches (around 52-61 seconds). There are three arched niches visible: left, center, right. In the right niche, there is a small bench/table with several dark porcelain jars/vessels on it. Let m",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "detail": "count=5 | 주실의 벽에 있는 감실 중 오른쪽 감실 안의 작은 받침대 위에 검은 빛을 도는 도자기 항아리 5개가 일렬로 놓여 있는 것이 사진에서 확인된다.",
+        "parsed": {
+          "porcelain_jars_count": 5,
+          "evidence_ko": "주실의 벽에 있는 감실 중 오른쪽 감실 안의 작은 받침대 위에 검은 빛을 도는 도자기 항아리 5개가 일렬로 놓여 있는 것이 사진에서 확인된다."
+        }
+      }
+    },
+    {
+      "name": "M5_json_schema_strict",
+      "effort": "off",
+      "response_format": "json_schema",
+      "total_time_s": 0.692,
+      "ttft_any_ms": 449.8,
+      "ttft_answer_ms": 449.8,
+      "decode_tps": 140.4,
+      "prompt_tokens": 139,
+      "image_tokens": 0,
+      "video_tokens": 0,
+      "text_tokens": 139,
+      "reasoning_tokens": 0,
+      "answer_tokens": 34,
+      "cost_usd": 2.058e-05,
+      "raw_usage": {
+        "prompt_tokens": 139,
+        "total_tokens": 173,
+        "completion_tokens": 34,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 139
+        },
+        "completion_tokens_details": {}
+      },
+      "answer_text": "{\"model\": \"Qwen4-35B-A3B\", \"active_params_b\": 3, \"context_k\": 1024}",
+      "reasoning_preview": "",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "detail": "json_schema SUPPORTED live! parsed={'model': 'Qwen4-35B-A3B', 'active_params_b': 3, 'context_k': 1024}",
+        "parsed": {
+          "model": "Qwen4-35B-A3B",
+          "active_params_b": 3,
+          "context_k": 1024
+        }
+      }
+    }
+  ],
+  "total_cost_usd": 0.00481
+}

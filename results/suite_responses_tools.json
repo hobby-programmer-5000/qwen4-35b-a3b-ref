@@ -1,0 +1,250 @@
+{
+  "timestamp_utc": "2026-12-04T08:07:27.395815+00:00",
+  "model": "qwen4-35b-a3b",
+  "region": "ap-southeast-1",
+  "tests": [
+    {
+      "response_id": "resp_c198a5d9-2ffe-9531-b4a9-2f57569ed51f",
+      "status": "completed",
+      "elapsed_s": 17.615,
+      "input_tokens": 1090,
+      "cached_tokens": 256,
+      "output_tokens": 586,
+      "reasoning_tokens": 140,
+      "token_cost_usd": 0.000261768,
+      "tool_usage": {
+        "code_interpreter": {
+          "num_requests": 1
+        }
+      },
+      "tool_events": [
+        {
+          "type": "code_interpreter_call",
+          "name": null,
+          "status": "completed",
+          "preview": "import json\n\ndef sieve(n):\n    s = bytearray([1])*(n+1)\n    s[0]=s[1]=0\n    for i in range(2,int(n**0.5)+1):\n        if s[i]:\n            s[i*i::i] = bytearray(len(s[i*i::i]))\n    "
+        }
+      ],
+      "text": "계산 결과를 검증했습니다:\n\n- **prime_count**: 100,000 이하 소수는 총 9,592개 (에라토스테네스 체로 확인)\n- **prime_sum**: 모든 소수의 합 = 454,396,537\n- **fib50_mod**: F₅₀ = 12,586,269,025 → (10⁹+7)로 나눈 나머지 = 586,268,941\n\n```json\n{\"prime_count\": 9592, \"prime_sum\": 454396537, \"fib50_mod\": 586268941}\n```",
+      "raw_usage": {
+        "input_tokens": 1090,
+        "input_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 586,
+        "output_tokens_details": {
+          "reasoning_tokens": 140
+        },
+        "total_tokens": 1676
+      },
+      "name": "R1_code_interpreter",
+      "passed": true,
+      "parsed": {
+        "prime_count": 9592,
+        "prime_sum": 454396537,
+        "fib50_mod": 586268941
+      },
+      "ground_truth": {
+        "prime_count": 9592,
+        "prime_sum": 454396537,
+        "fib50_mod": 586268941
+      }
+    },
+    {
+      "response_id": "resp_b29ca93e-cb51-9604-8135-0a666bb08b8f",
+      "status": "completed",
+      "elapsed_s": 17.315,
+      "input_tokens": 8111,
+      "cached_tokens": 3072,
+      "output_tokens": 493,
+      "reasoning_tokens": 47,
+      "token_cost_usd": 0.000489036,
+      "tool_usage": {
+        "web_search": {
+          "num_requests": 2
+        }
+      },
+      "tool_events": [
+        {
+          "type": "web_search_call",
+          "name": null,
+          "status": "completed",
+          "preview": "{'query': 'Qwen4-35B-A3B', 'type': 'search', 'sources': [{'type': 'url', 'url': 'https://huggingface.co/Qwen/Qwen4-35B-A3B'}, {'type': 'url', 'url': 'https://x.com/Alibaba_Qwen/sta"
+        },
+        {
+          "type": "web_search_call",
+          "name": null,
+          "status": "completed",
+          "preview": "{'query': 'Qwen4-35B-A3B attention architecture gated DeltaNet Gated Attention hybrid', 'type': 'search', 'sources': [{'type': 'url', 'url': 'https://www.youtube.com/watch?v=9zrHc2"
+        }
+      ],
+      "text": "- **라이선스**: Apache 2.0 오픈웨이트(2026년 12월 공개, 텍스트·이미지·비디오 입력 멀티모달) — https://huggingface.co/Qwen/Qwen4-35B-A3B\n- **파라미터**: 총 35B / 활성화 3B(MoE) + 20B N-gram 임베딩, 2B MTP 모듈 별도 — https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b\n- **컨텍스트**: 네이티브 1M(1,048,576) 토큰 지원 — https://x.com/Alibaba_Qwen/status/2128672205282435077\n- **어텐션 구조**: 40개 층 = 3×Gated DeltaNet(선형 어텐션) + 1×Qwen Sparse Attention 반복(하이브리드), 헤드는 선형 32V/16QK, QSA는 16Q/2KV + MQA 인덱서로 ≤512 그룹 선택 — https://forums.developer.nvidia.com/t/qwen4-35b-a3b-fp8-is-live/391093",
+      "raw_usage": {
+        "input_tokens": 8111,
+        "input_tokens_details": {
+          "cached_tokens": 3072,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 493,
+        "output_tokens_details": {
+          "reasoning_tokens": 47
+        },
+        "total_tokens": 8604
+      },
+      "name": "R2_web_search",
+      "passed": true
+    },
+    {
+      "response_id": "resp_38788c03-cb78-9bde-a9c7-342f7069387a",
+      "status": "completed",
+      "elapsed_s": 26.339,
+      "input_tokens": 3876,
+      "cached_tokens": 1280,
+      "output_tokens": 409,
+      "reasoning_tokens": 67,
+      "token_cost_usd": 0.00030684,
+      "tool_usage": {
+        "web_extractor": {
+          "num_requests": 2
+        }
+      },
+      "tool_events": [
+        {
+          "type": "web_extractor_call",
+          "name": null,
+          "status": "completed",
+          "preview": ""
+        },
+        {
+          "type": "web_extractor_call",
+          "name": null,
+          "status": "completed",
+          "preview": ""
+        }
+      ],
+      "text": "```json\n{\"license\": \"apache-2.0\", \"num_layers\": 40, \"num_experts\": 256, \"active_experts\": \"8 routed + 1 shared\"}\n```\n\nSources: the model card front-matter (`license: apache-2.0`) and `config.json` (`num_hidden_layers: 40`, `num_experts: 256`, `num_experts_per_tok: 8`, with a non-zero `shared_expert_intermediate_size` indicating 1 always-on shared expert). Note the model card describes activated experts as \"8 Routed + 1 Shared\" — if you only want the routed count, `active_experts` would be `\"8\"`.",
+      "raw_usage": {
+        "input_tokens": 3876,
+        "input_tokens_details": {
+          "cached_tokens": 1280,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 409,
+        "output_tokens_details": {
+          "reasoning_tokens": 67
+        },
+        "total_tokens": 4285
+      },
+      "name": "R3_web_extractor",
+      "passed": true,
+      "parsed": {
+        "license": "apache-2.0",
+        "num_layers": 40,
+        "num_experts": 256,
+        "active_experts": "8 routed + 1 shared"
+      },
+      "note": "Requires web_search paired alongside web_extractor (passing web_extractor alone returns HTTP 400)"
+    },
+    {
+      "name": "R4_pdf_parsing_yolo_10p",
+      "passed": true,
+      "elapsed_s": 17.144,
+      "input_tokens": 38460,
+      "output_tokens": 220,
+      "token_cost_usd": 0.0023868,
+      "tool_usage": {},
+      "parsed": {
+        "title": "You Only Look Once: Unified, Real-Time Object Detection",
+        "first_author": "Joseph Redmon",
+        "base_yolo_fps": 45,
+        "fast_yolo_fps": 155,
+        "voc2007_map": 63.4
+      },
+      "raw_usage": {
+        "prompt_tokens": 38460,
+        "total_tokens": 38680,
+        "completion_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 20820,
+          "text_tokens": 17640
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 158
+        },
+        "x_tools": {
+          "pdf_page_parser": {
+            "count": 10,
+            "strategy": "normal"
+          }
+        }
+      },
+      "text": "{\"title\": \"You Only Look Once: Unified, Real-Time Object Detection\", \"first_author\": \"Joseph Redmon\", \"base_yolo_fps\": 45, \"fast_yolo_fps\": 155, \"voc2007_map\": 63.4}"
+    },
+    {
+      "name": "R5_stateful_session_cache",
+      "passed": true,
+      "turn1": {
+        "response_id": "resp_a3355eb2-ce93-97a1-8b03-152156d5de12",
+        "status": "completed",
+        "elapsed_s": 0.996,
+        "input_tokens": 3841,
+        "cached_tokens": 0,
+        "output_tokens": 24,
+        "reasoning_tokens": 0,
+        "token_cost_usd": 0.0002391,
+        "tool_usage": {},
+        "tool_events": [],
+        "text": "프로젝트명은 **Project Orion**, 런치 코드는 **ORION-7741**입니다.",
+        "raw_usage": {
+          "input_tokens": 3841,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 3834,
+            "cache_write_tokens_details": {
+              "ttl_5m_tokens": 3834,
+              "ttl_1h_tokens": 0
+            }
+          },
+          "output_tokens": 24,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3865
+        }
+      },
+      "turn2": {
+        "response_id": "resp_d08f9c07-221d-9954-8e76-874be3b5645f",
+        "status": "completed",
+        "elapsed_s": 0.856,
+        "input_tokens": 3900,
+        "cached_tokens": 3834,
+        "output_tokens": 27,
+        "reasoning_tokens": 0,
+        "token_cost_usd": 2.5182e-05,
+        "tool_usage": {},
+        "tool_events": [],
+        "text": "목표 SLA는 **99.95%**, QSA budget 값은 **2048**입니다.",
+        "raw_usage": {
+          "input_tokens": 3900,
+          "input_tokens_details": {
+            "cached_tokens": 3834,
+            "cache_write_tokens": 59,
+            "cache_write_tokens_details": {
+              "ttl_5m_tokens": 59,
+              "ttl_1h_tokens": 0
+            }
+          },
+          "output_tokens": 27,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3927
+        }
+      },
+      "token_cost_usd": 0.000264
+    }
+  ],
+  "total_token_cost_usd": 0.003708
+}

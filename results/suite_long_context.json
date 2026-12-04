@@ -1,0 +1,218 @@
+{
+  "timestamp_utc": "2026-12-04T07:51:24.652505+00:00",
+  "model": "qwen4-35b-a3b",
+  "region": "ap-southeast-1",
+  "total_cost_usd": 0.086702,
+  "runs": [
+    {
+      "scale_label": "16K",
+      "target_tokens": 16000,
+      "actual_prompt_tokens": 23968,
+      "ttft_any_ms": 2167.2,
+      "ttft_answer_ms": 2539.3,
+      "total_time_s": 3.068,
+      "decode_tps": 147.61,
+      "reasoning_tokens": 51,
+      "answer_tokens": 82,
+      "cost_usd": 0.00148596,
+      "passed": true,
+      "score": 1.0,
+      "checks": {
+        "head_code": true,
+        "mid_code": true,
+        "tail_code": true,
+        "budget_a": true,
+        "budget_b": true,
+        "budget_c": true,
+        "total_budget": true
+      },
+      "ground_truth": {
+        "head_code": "ALPHA-4190",
+        "mid_code": "MID-9834",
+        "tail_code": "OMEGA-6876",
+        "budget_a": 4820,
+        "budget_b": 5884,
+        "budget_c": 5013,
+        "total_budget": 15717
+      },
+      "parsed": {
+        "head_code": "ALPHA-4190",
+        "mid_code": "MID-9834",
+        "tail_code": "OMEGA-6876",
+        "budget_a": 4820,
+        "budget_b": 5884,
+        "budget_c": 5013,
+        "total_budget": 15717
+      },
+      "error": null
+    },
+    {
+      "scale_label": "64K",
+      "target_tokens": 64000,
+      "actual_prompt_tokens": 94726,
+      "ttft_any_ms": 5851.4,
+      "ttft_answer_ms": 6331.9,
+      "total_time_s": 6.729,
+      "decode_tps": 180.03,
+      "reasoning_tokens": 76,
+      "answer_tokens": 82,
+      "cost_usd": 0.00574044,
+      "passed": true,
+      "score": 1.0,
+      "checks": {
+        "head_code": true,
+        "mid_code": true,
+        "tail_code": true,
+        "budget_a": true,
+        "budget_b": true,
+        "budget_c": true,
+        "total_budget": true
+      },
+      "ground_truth": {
+        "head_code": "ALPHA-7316",
+        "mid_code": "MID-8683",
+        "tail_code": "OMEGA-4245",
+        "budget_a": 3741,
+        "budget_b": 3777,
+        "budget_c": 3902,
+        "total_budget": 11420
+      },
+      "parsed": {
+        "head_code": "ALPHA-7316",
+        "mid_code": "MID-8683",
+        "tail_code": "OMEGA-4245",
+        "budget_a": 3741,
+        "budget_b": 3777,
+        "budget_c": 3902,
+        "total_budget": 11420
+      },
+      "error": null
+    },
+    {
+      "scale_label": "128K",
+      "target_tokens": 128000,
+      "actual_prompt_tokens": 189264,
+      "ttft_any_ms": 11126.7,
+      "ttft_answer_ms": 11632.9,
+      "total_time_s": 12.087,
+      "decode_tps": 169.74,
+      "reasoning_tokens": 82,
+      "answer_tokens": 81,
+      "cost_usd": 0.01141452,
+      "passed": true,
+      "score": 1.0,
+      "checks": {
+        "head_code": true,
+        "mid_code": true,
+        "tail_code": true,
+        "budget_a": true,
+        "budget_b": true,
+        "budget_c": true,
+        "total_budget": true
+      },
+      "ground_truth": {
+        "head_code": "ALPHA-1518",
+        "mid_code": "MID-4193",
+        "tail_code": "OMEGA-5238",
+        "budget_a": 2083,
+        "budget_b": 2476,
+        "budget_c": 5421,
+        "total_budget": 9980
+      },
+      "parsed": {
+        "head_code": "ALPHA-1518",
+        "mid_code": "MID-4193",
+        "tail_code": "OMEGA-5238",
+        "budget_a": 2083,
+        "budget_b": 2476,
+        "budget_c": 5421,
+        "total_budget": 9980
+      },
+      "error": null
+    },
+    {
+      "scale_label": "256K",
+      "target_tokens": 256000,
+      "actual_prompt_tokens": 377800,
+      "ttft_any_ms": 55929.0,
+      "ttft_answer_ms": 56555.9,
+      "total_time_s": 56.982,
+      "decode_tps": 156.72,
+      "reasoning_tokens": 83,
+      "answer_tokens": 82,
+      "cost_usd": 0.0227274,
+      "passed": true,
+      "score": 1.0,
+      "checks": {
+        "head_code": true,
+        "mid_code": true,
+        "tail_code": true,
+        "budget_a": true,
+        "budget_b": true,
+        "budget_c": true,
+        "total_budget": true
+      },
+      "ground_truth": {
+        "head_code": "ALPHA-2432",
+        "mid_code": "MID-1053",
+        "tail_code": "OMEGA-2531",
+        "budget_a": 2762,
+        "budget_b": 4220,
+        "budget_c": 5892,
+        "total_budget": 12874
+      },
+      "parsed": {
+        "head_code": "ALPHA-2432",
+        "mid_code": "MID-1053",
+        "tail_code": "OMEGA-2531",
+        "budget_a": 2762,
+        "budget_b": 4220,
+        "budget_c": 5892,
+        "total_budget": 12874
+      },
+      "error": null
+    },
+    {
+      "scale_label": "512K",
+      "target_tokens": 512000,
+      "actual_prompt_tokens": 754572,
+      "ttft_any_ms": 60175.3,
+      "ttft_answer_ms": 60684.5,
+      "total_time_s": 61.14,
+      "decode_tps": 171.03,
+      "reasoning_tokens": 83,
+      "answer_tokens": 82,
+      "cost_usd": 0.04533372,
+      "passed": true,
+      "score": 1.0,
+      "checks": {
+        "head_code": true,
+        "mid_code": true,
+        "tail_code": true,
+        "budget_a": true,
+        "budget_b": true,
+        "budget_c": true,
+        "total_budget": true
+      },
+      "ground_truth": {
+        "head_code": "ALPHA-3451",
+        "mid_code": "MID-5905",
+        "tail_code": "OMEGA-6538",
+        "budget_a": 2152,
+        "budget_b": 3248,
+        "budget_c": 5973,
+        "total_budget": 11373
+      },
+      "parsed": {
+        "head_code": "ALPHA-3451",
+        "mid_code": "MID-5905",
+        "tail_code": "OMEGA-6538",
+        "budget_a": 2152,
+        "budget_b": 3248,
+        "budget_c": 5973,
+        "total_budget": 11373
+      },
+      "error": null
+    }
+  ]
+}

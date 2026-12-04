@@ -1,0 +1,596 @@
+{
+  "timestamp_utc": "2026-12-04T07:48:41.793251+00:00",
+  "model": "qwen4-35b-a3b",
+  "region": "ap-southeast-1",
+  "agent_tool_calling": {
+    "preserve_true": {
+      "preserve_thinking": true,
+      "effort": "high",
+      "turns_count": 6,
+      "total_tool_calls": 6,
+      "total_time_s": 12.151,
+      "total_cost_usd": 0.000670272,
+      "passed": true,
+      "detail": "EXACT quote submitted: TOKYO / 184,896,000 KRW",
+      "ground_truth": {
+        "warehouse": "TOKYO",
+        "goods_krw": 169275000,
+        "shipping_krw": 2079000,
+        "customs_duty_krw": 13542000,
+        "grand_total_krw": 184896000
+      },
+      "submitted_quote": {
+        "sku": "GPU-H200-NODE",
+        "quantity": 3,
+        "warehouse": "TOKYO",
+        "goods_krw": 169275000,
+        "shipping_krw": 2079000,
+        "customs_duty_krw": 13542000,
+        "grand_total_krw": 184896000
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "elapsed_s": 1.715,
+          "prompt_tokens": 831,
+          "cached_tokens": 0,
+          "completion_tokens": 112,
+          "reasoning_tokens": 33,
+          "cost_usd": 9.018e-05,
+          "tool_calls": [
+            {
+              "name": "check_warehouse_stock",
+              "args": {
+                "sku": "GPU-H200-NODE",
+                "warehouse": "SEOUL"
+              },
+              "result": {
+                "sku": "GPU-H200-NODE",
+                "warehouse": "SEOUL",
+                "stock": 0,
+                "unit_price": 42000,
+                "currency": "USD",
+                "weight_kg_per_unit": 38.5,
+                "status": "OUT_OF_STOCK"
+              }
+            }
+          ],
+          "content_preview": "요청하신 `GPU-H200-NODE` 3대 일괄 출고를 위해 먼저 SEOUL 창고 재고를 확인하겠습니다."
+        },
+        {
+          "turn": 2,
+          "elapsed_s": 1.396,
+          "prompt_tokens": 1017,
+          "cached_tokens": 768,
+          "completion_tokens": 138,
+          "reasoning_tokens": 16,
+          "cost_usd": 6.6924e-05,
+          "tool_calls": [
+            {
+              "name": "check_warehouse_stock",
+              "args": {
+                "sku": "GPU-H200-NODE",
+                "warehouse": "BUSAN"
+              },
+              "result": {
+                "sku": "GPU-H200-NODE",
+                "warehouse": "BUSAN",
+                "stock": 1,
+                "unit_price": 42500,
+                "currency": "USD",
+                "weight_kg_per_unit": 38.5,
+                "status": "IN_STOCK"
+              }
+            },
+            {
+              "name": "check_warehouse_stock",
+              "args": {
+                "sku": "GPU-H200-NODE",
+                "warehouse": "TOKYO"
+              },
+              "result": {
+                "sku": "GPU-H200-NODE",
+                "warehouse": "TOKYO",
+                "stock": 5,
+                "unit_price": 6100000,
+                "currency": "JPY",
+                "weight_kg_per_unit": 38.5,
+                "status": "IN_STOCK"
+              }
+            }
+          ],
+          "content_preview": "SEOUL 창고는 재고 0개로 품절입니다. BUSAN과 TOKYO 창고를 병행 조회하겠습니다."
+        },
+        {
+          "turn": 3,
+          "elapsed_s": 2.017,
+          "prompt_tokens": 1300,
+          "cached_tokens": 768,
+          "completion_tokens": 214,
+          "reasoning_tokens": 123,
+          "cost_usd": 0.000111264,
+          "tool_calls": [
+            {
+              "name": "get_fx_rate",
+              "args": {
+                "base_currency": "JPY",
+                "quote_currency": "KRW"
+              },
+              "result": {
+                "base": "JPY",
+                "quote": "KRW",
+                "rate": 9.25
+              }
+            }
+          ],
+          "content_preview": "BUSAN은 1개만 있어 3대 전량 출고가 불가하고, TOKYO가 5개 재고로 전량 출고가 가능합니다. TOKYO 기준으로 환율과 운송/관세를 계산하겠습니다."
+        },
+        {
+          "turn": 4,
+          "elapsed_s": 1.504,
+          "prompt_tokens": 1548,
+          "cached_tokens": 1280,
+          "completion_tokens": 188,
+          "reasoning_tokens": 111,
+          "cost_usd": 8.76e-05,
+          "tool_calls": [
+            {
+              "name": "calculate_logistics_krw",
+              "args": {
+                "origin_warehouse": "TOKYO",
+                "total_weight_kg": 115.5,
+                "goods_value_krw": 169275000
+              },
+              "result": {
+                "origin": "TOKYO",
+                "shipping_krw": 2079000,
+                "customs_duty_krw": 13542000,
+                "logistics_total_krw": 15621000
+              }
+            }
+          ],
+          "content_preview": ""
+        },
+        {
+          "turn": 5,
+          "elapsed_s": 1.613,
+          "prompt_tokens": 1804,
+          "cached_tokens": 1536,
+          "completion_tokens": 204,
+          "reasoning_tokens": 54,
+          "cost_usd": 9.4128e-05,
+          "tool_calls": [
+            {
+              "name": "submit_final_quote",
+              "args": {
+                "sku": "GPU-H200-NODE",
+                "quantity": 3,
+                "warehouse": "TOKYO",
+                "goods_krw": 169275000,
+                "shipping_krw": 2079000,
+                "customs_duty_krw": 13542000,
+                "grand_total_krw": 184896000
+              },
+              "result": {
+                "quote_id": "QT-20261204-QWEN4",
+                "recorded": {
+                  "sku": "GPU-H200-NODE",
+                  "quantity": 3,
+                  "warehouse": "TOKYO",
+                  "goods_krw": 169275000,
+                  "shipping_krw": 2079000,
+                  "customs_duty_krw": 13542000,
+                  "grand_total_krw": 184896000
+                },
+                "status": "ACCEPTED_FOR_AUDIT"
+              }
+            }
+          ],
+          "content_preview": ""
+        },
+        {
+          "turn": 6,
+          "elapsed_s": 3.906,
+          "prompt_tokens": 2144,
+          "cached_tokens": 1792,
+          "completion_tokens": 538,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.000220176,
+          "tool_calls": [],
+          "content_preview": "## 최종 견적 보고: GPU-H200-NODE 3대\n\n### 1) 창고 재고 확인 결과\n| 창고 | 재고 | 단가 | 판정 |\n|---|---|---|---|\n| SEOUL | 0개 | $42,000 | ❌ 품절 |\n| BUSAN | 1개 | $42,500 | ❌ 3대 전량 출고 불가 |\n| **TOKYO** | **5개** | ¥6,100,000 | ✅ **전량 출고 가능** |\n\n→ **TOKYO 창고**가 3대 전량 출"
+        }
+      ],
+      "final_answer": "## 최종 견적 보고: GPU-H200-NODE 3대\n\n### 1) 창고 재고 확인 결과\n| 창고 | 재고 | 단가 | 판정 |\n|---|---|---|---|\n| SEOUL | 0개 | $42,000 | ❌ 품절 |\n| BUSAN | 1개 | $42,500 | ❌ 3대 전량 출고 불가 |\n| **TOKYO** | **5개** | ¥6,100,000 | ✅ **전량 출고 가능** |\n\n→ **TOKYO 창고**가 3대 전량 출고가 가능한 유일한 창고입니다.\n\n### 2) 환율 및 물량 산출\n- 환율: **JPY 1 = 9.25 KRW**\n- 상품대금: ¥6,100,000 × 3대 = ¥18,300,000 → **169,275,000 KRW**\n- 총 중량: 38.5 kg × 3대 = **115.5 kg**\n\n### 3) 운송비 및 관세 (TOKYO → Korea, 115.5 kg 기준)\n- 운송비: 2,079,000 KRW\n- 수입 관세: 13,542,000 KRW\n- 물류비 합계: 15,621,000 KRW\n\n### 4) 최종 견적 (제출 완료 ✅)\n| 항목 | 금액 (KRW) |\n|---|---|\n| 상품대금 | 169,275,000 |\n| 운송비 | 2,079,000 |\n| 수입 관세 | 13,542,000 |\n| **총액 (Grand Total)** | **184,896,000 KRW** |\n\n- **견적 번호:** QT-20261204-QWEN4\n- **상태:** ACCEPTED_FOR_AUDIT (감사 제출 완료)\n\nTOKYO 창고 기준 `GPU-H200-NODE` 3대 일괄 출고 견적 **184,896,000원**이 정상 제출되었습니다."
+    },
+    "preserve_false": {
+      "preserve_thinking": false,
+      "effort": "high",
+      "turns_count": 6,
+      "total_tool_calls": 6,
+      "total_time_s": 11.465,
+      "total_cost_usd": 0.000552084,
+      "passed": false,
+      "detail": "Mismatch: got={'sku': 'GPU-H200-NODE', 'quantity': 3, 'warehouse': 'TOKYO', 'goods_krw': 1721625000, 'shipping_krw': 2079000, 'customs_duty_krw': 137730000, 'grand_total_krw': 1861434000} exp={'warehouse': 'TOKYO', 'goods_krw': 169275000, 'shipping_krw': 2079000, 'customs_duty_krw': 13542000, 'grand_total_krw': 184896000}",
+      "ground_truth": {
+        "warehouse": "TOKYO",
+        "goods_krw": 169275000,
+        "shipping_krw": 2079000,
+        "customs_duty_krw": 13542000,
+        "grand_total_krw": 184896000
+      },
+      "submitted_quote": {
+        "sku": "GPU-H200-NODE",
+        "quantity": 3,
+        "warehouse": "TOKYO",
+        "goods_krw": 1721625000,
+        "shipping_krw": 2079000,
+        "customs_duty_krw": 137730000,
+        "grand_total_krw": 1861434000
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "elapsed_s": 1.059,
+          "prompt_tokens": 831,
+          "cached_tokens": 768,
+          "completion_tokens": 70,
+          "reasoning_tokens": 11,
+          "cost_usd": 3.1284e-05,
+          "tool_calls": [
+            {
+              "name": "check_warehouse_stock",
+              "args": {
+                "sku": "GPU-H200-NODE",
+                "warehouse": "SEOUL"
+              },
+              "result": {
+                "sku": "GPU-H200-NODE",
+                "warehouse": "SEOUL",
+                "stock": 0,
+                "unit_price": 42000,
+                "currency": "USD",
+                "weight_kg_per_unit": 38.5,
+                "status": "OUT_OF_STOCK"
+              }
+            }
+          ],
+          "content_preview": "SEOUL 창고부터 재고를 확인하겠습니다."
+        },
+        {
+          "turn": 2,
+          "elapsed_s": 1.173,
+          "prompt_tokens": 964,
+          "cached_tokens": 768,
+          "completion_tokens": 116,
+          "reasoning_tokens": 0,
+          "cost_usd": 5.5824e-05,
+          "tool_calls": [
+            {
+              "name": "check_warehouse_stock",
+              "args": {
+                "sku": "GPU-H200-NODE",
+                "warehouse": "BUSAN"
+              },
+              "result": {
+                "sku": "GPU-H200-NODE",
+                "warehouse": "BUSAN",
+                "stock": 1,
+                "unit_price": 42500,
+                "currency": "USD",
+                "weight_kg_per_unit": 38.5,
+                "status": "IN_STOCK"
+              }
+            },
+            {
+              "name": "check_warehouse_stock",
+              "args": {
+                "sku": "GPU-H200-NODE",
+                "warehouse": "TOKYO"
+              },
+              "result": {
+                "sku": "GPU-H200-NODE",
+                "warehouse": "TOKYO",
+                "stock": 5,
+                "unit_price": 6100000,
+                "currency": "JPY",
+                "weight_kg_per_unit": 38.5,
+                "status": "IN_STOCK"
+              }
+            }
+          ],
+          "content_preview": "SEOUL 창고는 품절입니다. BUSAN과 TOKYO를 병행 조회하겠습니다."
+        },
+        {
+          "turn": 3,
+          "elapsed_s": 1.782,
+          "prompt_tokens": 1225,
+          "cached_tokens": 768,
+          "completion_tokens": 186,
+          "reasoning_tokens": 142,
+          "cost_usd": 9.6684e-05,
+          "tool_calls": [
+            {
+              "name": "get_fx_rate",
+              "args": {
+                "base_currency": "JPY",
+                "quote_currency": "KRW"
+              },
+              "result": {
+                "base": "JPY",
+                "quote": "KRW",
+                "rate": 9.25
+              }
+            }
+          ],
+          "content_preview": ""
+        },
+        {
+          "turn": 4,
+          "elapsed_s": 1.041,
+          "prompt_tokens": 1303,
+          "cached_tokens": 1024,
+          "completion_tokens": 78,
+          "reasoning_tokens": 0,
+          "cost_usd": 4.7892e-05,
+          "tool_calls": [
+            {
+              "name": "calculate_logistics_krw",
+              "args": {
+                "origin_warehouse": "TOKYO",
+                "total_weight_kg": 115.5,
+                "goods_value_krw": 1721625000
+              },
+              "result": {
+                "origin": "TOKYO",
+                "shipping_krw": 2079000,
+                "customs_duty_krw": 137730000,
+                "logistics_total_krw": 139809000
+              }
+            }
+          ],
+          "content_preview": ""
+        },
+        {
+          "turn": 5,
+          "elapsed_s": 1.42,
+          "prompt_tokens": 1451,
+          "cached_tokens": 1280,
+          "completion_tokens": 153,
+          "reasoning_tokens": 0,
+          "cost_usd": 6.918e-05,
+          "tool_calls": [
+            {
+              "name": "submit_final_quote",
+              "args": {
+                "sku": "GPU-H200-NODE",
+                "quantity": 3,
+                "warehouse": "TOKYO",
+                "goods_krw": 1721625000,
+                "shipping_krw": 2079000,
+                "customs_duty_krw": 137730000,
+                "grand_total_krw": 1861434000
+              },
+              "result": {
+                "quote_id": "QT-20261204-QWEN4",
+                "recorded": {
+                  "sku": "GPU-H200-NODE",
+                  "quantity": 3,
+                  "warehouse": "TOKYO",
+                  "goods_krw": 1721625000,
+                  "shipping_krw": 2079000,
+                  "customs_duty_krw": 137730000,
+                  "grand_total_krw": 1861434000
+                },
+                "status": "ACCEPTED_FOR_AUDIT"
+              }
+            }
+          ],
+          "content_preview": ""
+        },
+        {
+          "turn": 6,
+          "elapsed_s": 4.99,
+          "prompt_tokens": 1743,
+          "cached_tokens": 1280,
+          "completion_tokens": 610,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.00025122,
+          "tool_calls": [],
+          "content_preview": "## 📋 조달 견적 최종 보고 — `GPU-H200-NODE` 3대\n\n### 1. 창고 재고 확인 결과\n| 창고 | 재고 | 단가 | 3대 일괄 출고 가능 |\n|---|---|---|---|\n| SEOUL | **0** (OUT_OF_STOCK) | $42,000 | ❌ 불가 |\n| BUSAN | **1** | $42,500 | ❌ 부족 |\n| TOKYO | **5** | ¥6,100,000 | ✅ **가능** |\n\n→ SEO"
+        }
+      ],
+      "final_answer": "## 📋 조달 견적 최종 보고 — `GPU-H200-NODE` 3대\n\n### 1. 창고 재고 확인 결과\n| 창고 | 재고 | 단가 | 3대 일괄 출고 가능 |\n|---|---|---|---|\n| SEOUL | **0** (OUT_OF_STOCK) | $42,000 | ❌ 불가 |\n| BUSAN | **1** | $42,500 | ❌ 부족 |\n| TOKYO | **5** | ¥6,100,000 | ✅ **가능** |\n\n→ SEOUL 품절, BUSAN은 1대뿐이므로 **TOKYO 창고**가 유일하게 전량 출고 가능한地点입니다.\n\n### 2. 환율 조회\n- JPY → KRW: **9.25**\n\n### 3. TOKYO 기준 견적 계산\n- **상품 금액**: 3 × ¥6,100,000 = ¥18,300,000 × 9.25 = **₩1,721,625,000**\n- **총 중량**: 3 × 38.5kg = **115.5 kg**\n- **운송비**: **₩2,079,000**\n- **수입 관세**: **₩137,730,000** (물품가액의 8% 수준)\n- **물류비 소계**: ₩139,809,000\n\n### 4. 최종 견적 (제출 완료 ✅)\n| 항목 | 금액 (KRW) |\n|---|---|\n| 상품 금액 | ₩1,721,625,000 |\n| 운송비 | ₩2,079,000 |\n| 수입 관세 | ₩137,730,000 |\n| **총 계** | **₩1,861,434,000** |\n\n- **견적 ID**: `QT-20261204-QWEN4`\n- **상태**: `ACCEPTED_FOR_AUDIT` (감사 심사 접수됨)\n\n### ⚠️ 참고 사항\n- TOKYO발 수입이라 관세(₩1.38억) 부담이不小합니다. 국내 창고 재고가 확보되면 관세를 약 8% 줄일 수 있으므로, 이후 SEOUL/BUSAN 재고 회복 시 재검토를 권장합니다.\n- BUSAN은 단가가 더 낮지만($42,500/대) 재고 1대로 이번 요청 수량을 충족할 수 없어 제외했습니다."
+    }
+  },
+  "explicit_cache": {
+    "mode": "explicit",
+    "corpus_chars": 58272,
+    "runs": [
+      {
+        "call": 1,
+        "ttft_ms": 1449.2,
+        "total_time_s": 1.687,
+        "prompt_tokens": 18295,
+        "cached_tokens": 0,
+        "cache_write_tokens": 18253,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 30,
+        "cost_actual_usd": 0.001382295,
+        "cost_uncached_equiv_usd": 0.0011085,
+        "savings_pct": -24.7,
+        "passed": true,
+        "answer": "비상 호출 코드는 `KILO-8842`이며, 에스컬레이션 타임아웃은 180초입니다.",
+        "raw_usage": {
+          "prompt_tokens": 18295,
+          "total_tokens": 18325,
+          "completion_tokens": 30,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_type": "ephemeral",
+            "cache_creation_input_tokens": 18253,
+            "cache_write_tokens": 18253,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 18253,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "text_tokens": 18295
+          },
+          "completion_tokens_details": {}
+        }
+      },
+      {
+        "call": 2,
+        "ttft_ms": 2288.9,
+        "total_time_s": 2.535,
+        "prompt_tokens": 18291,
+        "cached_tokens": 18253,
+        "cache_write_tokens": 0,
+        "cache_hit_pct": 99.8,
+        "completion_tokens": 40,
+        "cost_actual_usd": 7.1439e-05,
+        "cost_uncached_equiv_usd": 0.00111186,
+        "savings_pct": 93.6,
+        "passed": true,
+        "answer": "Explicit cache read 요금은 **$0.003 per 1M tokens**이며, 기본 입력 요금($0.06) 대비 **95% 절감**입니다.",
+        "raw_usage": {
+          "prompt_tokens": 18291,
+          "total_tokens": 18331,
+          "completion_tokens": 40,
+          "prompt_tokens_details": {
+            "cached_tokens": 18253,
+            "cache_type": "ephemeral",
+            "cache_creation_input_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "text_tokens": 18291
+          },
+          "completion_tokens_details": {}
+        }
+      },
+      {
+        "call": 3,
+        "ttft_ms": 1321.7,
+        "total_time_s": 1.546,
+        "prompt_tokens": 18295,
+        "cached_tokens": 18253,
+        "cache_write_tokens": 0,
+        "cache_hit_pct": 99.8,
+        "completion_tokens": 31,
+        "cost_actual_usd": 6.8439e-05,
+        "cost_uncached_equiv_usd": 0.00110886,
+        "savings_pct": 93.8,
+        "passed": true,
+        "answer": "에러율 **2.75%**가 **5분** 슬라이딩 윈도우를 초과하면 서킷 브레이커가 트립됩니다.",
+        "raw_usage": {
+          "prompt_tokens": 18295,
+          "total_tokens": 18326,
+          "completion_tokens": 31,
+          "prompt_tokens_details": {
+            "cached_tokens": 18253,
+            "cache_type": "ephemeral",
+            "cache_creation_input_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "text_tokens": 18295
+          },
+          "completion_tokens_details": {}
+        }
+      },
+      {
+        "call": 4,
+        "ttft_ms": 847.0,
+        "total_time_s": 1.049,
+        "prompt_tokens": 18292,
+        "cached_tokens": 18253,
+        "cache_write_tokens": 0,
+        "cache_hit_pct": 99.8,
+        "completion_tokens": 32,
+        "cost_actual_usd": 6.8619e-05,
+        "cost_uncached_equiv_usd": 0.00110904,
+        "savings_pct": 93.8,
+        "passed": true,
+        "answer": "분기 DR 훈련 날짜는 **2026-12-19**이고, 담당 엔지니어는 **Jihoon Park**입니다.",
+        "raw_usage": {
+          "prompt_tokens": 18292,
+          "total_tokens": 18324,
+          "completion_tokens": 32,
+          "prompt_tokens_details": {
+            "cached_tokens": 18253,
+            "cache_type": "ephemeral",
+            "cache_creation_input_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "text_tokens": 18292
+          },
+          "completion_tokens_details": {}
+        }
+      }
+    ]
+  },
+  "implicit_cache": {
+    "mode": "implicit",
+    "corpus_chars": 58272,
+    "runs": [
+      {
+        "call": 1,
+        "ttft_ms": 3227.0,
+        "total_time_s": 3.33,
+        "prompt_tokens": 18295,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 15,
+        "cost_actual_usd": 0.0011031,
+        "cost_uncached_equiv_usd": 0.0011031,
+        "savings_pct": 0.0,
+        "passed": true,
+        "answer": "`KILO-8842`, 180초",
+        "raw_usage": {
+          "prompt_tokens": 18295,
+          "total_tokens": 18310,
+          "completion_tokens": 15,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 18295
+          },
+          "completion_tokens_details": {}
+        }
+      },
+      {
+        "call": 2,
+        "ttft_ms": 1406.1,
+        "total_time_s": 1.705,
+        "prompt_tokens": 18291,
+        "cached_tokens": 18176,
+        "cache_write_tokens": 0,
+        "cache_hit_pct": 99.4,
+        "completion_tokens": 40,
+        "cost_actual_usd": 7.5828e-05,
+        "cost_uncached_equiv_usd": 0.00111186,
+        "savings_pct": 93.2,
+        "passed": true,
+        "answer": "Explicit cache read 요금은 **$0.003 per 1M tokens**이며, 기본 입력 요금($0.06) 대비 **95% 절감**됩니다.",
+        "raw_usage": {
+          "prompt_tokens": 18291,
+          "total_tokens": 18331,
+          "completion_tokens": 40,
+          "prompt_tokens_details": {
+            "cached_tokens": 18176,
+            "text_tokens": 18291
+          },
+          "completion_tokens_details": {}
+        }
+      }
+    ]
+  },
+  "total_cost_usd": 0.003992
+}

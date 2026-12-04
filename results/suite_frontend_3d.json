@@ -1,0 +1,50 @@
+{
+  "timestamp_utc": "2026-12-04T07:56:16.220295+00:00",
+  "model": "qwen4-35b-a3b",
+  "region": "ap-southeast-1",
+  "total_cost_usd": 0.00808,
+  "deliverables": [
+    {
+      "id": "F1_3d_architecture_explorer",
+      "title": "Qwen4-35B-A3B 3D 하이브리드 아키텍처 익스플로러 (Three.js)",
+      "file": "<LOCAL>/qwen4_3d_explorer.html",
+      "lines": 473,
+      "bytes": 21034,
+      "finish_reason": "stop",
+      "total_time_s": 80.501,
+      "ttft_answer_ms": 28971.7,
+      "decode_tps": 136.15,
+      "prompt_tokens": 539,
+      "reasoning_tokens": 3072,
+      "answer_tokens": 7786,
+      "cost_usd": 0.00394122,
+      "js_syntax_check": {
+        "checked": true,
+        "script_blocks": 2,
+        "ok": false,
+        "detail": "block 0: <TEMP>/block_0.js:3\n  \"imports\": {\n           ^\n\nSyntaxError: Unexpected token ':'\n    at wrapSafe (node:internal/modules/cjs/loader:1861:18)\n    at checkSyntax  | block 1: OK (14525 chars)"
+      }
+    },
+    {
+      "id": "F2_neon_arcade_game",
+      "title": "네온 오비탈 디펜스 아케이드 미니게임 (Canvas + Web Audio)",
+      "file": "<LOCAL>/neon_orbital_game.html",
+      "lines": 542,
+      "bytes": 22019,
+      "finish_reason": "stop",
+      "total_time_s": 79.356,
+      "ttft_answer_ms": 25896.3,
+      "decode_tps": 145.13,
+      "prompt_tokens": 388,
+      "reasoning_tokens": 3071,
+      "answer_tokens": 8361,
+      "cost_usd": 0.0041388,
+      "js_syntax_check": {
+        "checked": true,
+        "script_blocks": 1,
+        "ok": true,
+        "detail": "block 0: OK (17146 chars)"
+      }
+    }
+  ]
+}

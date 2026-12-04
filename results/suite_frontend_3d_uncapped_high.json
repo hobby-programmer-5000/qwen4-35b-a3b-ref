@@ -1,0 +1,50 @@
+{
+  "timestamp_utc": "2026-12-04T07:52:56.127732+00:00",
+  "model": "qwen4-35b-a3b",
+  "region": "ap-southeast-1",
+  "total_cost_usd": 0.011852,
+  "deliverables": [
+    {
+      "id": "F1_3d_architecture_explorer",
+      "title": "Qwen4-35B-A3B 3D 하이브리드 아키텍처 익스플로러 (Three.js)",
+      "file": "<LOCAL>/qwen4_3d_explorer.html",
+      "lines": 0,
+      "bytes": 0,
+      "finish_reason": "length",
+      "total_time_s": 123.355,
+      "ttft_answer_ms": null,
+      "decode_tps": 133.46,
+      "prompt_tokens": 539,
+      "reasoning_tokens": 16384,
+      "answer_tokens": 0,
+      "cost_usd": 0.00593058,
+      "js_syntax_check": {
+        "checked": false,
+        "script_blocks": 0,
+        "ok": false,
+        "detail": "No inline script found"
+      }
+    },
+    {
+      "id": "F2_neon_arcade_game",
+      "title": "네온 오비탈 디펜스 아케이드 미니게임 (Canvas + Web Audio)",
+      "file": "<LOCAL>/neon_orbital_game.html",
+      "lines": 385,
+      "bytes": 14647,
+      "finish_reason": "length",
+      "total_time_s": 119.735,
+      "ttft_answer_ms": 84384.3,
+      "decode_tps": 137.33,
+      "prompt_tokens": 388,
+      "reasoning_tokens": 10452,
+      "answer_tokens": 5932,
+      "cost_usd": 0.00592152,
+      "js_syntax_check": {
+        "checked": false,
+        "script_blocks": 0,
+        "ok": false,
+        "detail": "No inline script found"
+      }
+    }
+  ]
+}
