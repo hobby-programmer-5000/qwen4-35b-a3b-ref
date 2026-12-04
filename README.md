@@ -1,7 +1,7 @@
 # Qwen4-35B-A3B Cloud Reference
 
 [![Live Playground](https://img.shields.io/badge/GitHub%20Pages-Live%20Playground-0284c7?style=flat-square)](https://hobby-programmer-5000.github.io/qwen4-35b-a3b-ref/)
-[![Demo Video](https://img.shields.io/badge/Demo%20Video-51.5s%20MP4-059669?style=flat-square)](https://hobby-programmer-5000.github.io/qwen4-35b-a3b-ref/)
+[![Demo Video](https://img.shields.io/badge/Demo%20Video-1m33s%20KO%2030fps-059669?style=flat-square)](https://hobby-programmer-5000.github.io/qwen4-35b-a3b-ref/)
 [![Model](https://img.shields.io/badge/Model-Qwen%2FQwen4--35B--A3B-6366f1?style=flat-square)](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 [![Total Cost](https://img.shields.io/badge/84%20Live%20Calls-%240.23014%20(~322%20KRW)-10b981?style=flat-square)](#3-전체-실측-비용-명세-84회-호출--누락-0건)
 [![License](https://img.shields.io/badge/License-Apache--2.0-f59e0b?style=flat-square)](LICENSE)
@@ -15,7 +15,7 @@
 
 [![Qwen4-35B-A3B Demo Video Poster](docs/assets/demo_poster.png)](https://hobby-programmer-5000.github.io/qwen4-35b-a3b-ref/)
 
-> 위 포스터를 클릭하면 GitHub Pages에서 51.5초 요약 데모 영상(`docs/assets/demo.mp4`, Edge WebGL 3D 익스플로러·네온 아케이드 라이브 녹화 포함)을 재생할 수 있습니다.
+> 위 포스터를 클릭하면 GitHub Pages에서 1분 33초 한국어 내레이션 요약 데모 영상(`docs/assets/demo.mp4`, 실제 30fps Edge WebGL 3D 익스플로러·네온 아케이드 라이브 녹화 포함)을 재생할 수 있습니다.
 
 ---
 
